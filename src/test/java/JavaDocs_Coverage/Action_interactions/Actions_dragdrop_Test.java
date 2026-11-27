@@ -1,5 +1,6 @@
 package JavaDocs_Coverage.Action_interactions;
 
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -37,16 +38,17 @@ public class Actions_dragdrop_Test {
 
         WebElement clickable = driver.findElement(By.id("clickable"));
 
-        //verify text changed in to 'Drop here' box
-        String textTo = to.getText();
+        //verify text changed in drop-status element
+        String textTo = driver.findElement(By.id("drop-status")).getText();
 
-        if (textTo.equals("Dropped!")) {
+        if (textTo.equals("dropped")) {
             System.out.println("PASS: Source is dropped to target as expected");
         } else {
-            System.out.println("FAIL: Source couldn't be dropped to target as expected");
+            System.out.println("FAIL: Source couldn't be dropped to target as expected (got: " + textTo + ")");
         }
+        Assertions.assertEquals("dropped", textTo);
 
-        driver.close();
+        driver.quit();
 
     }
 }
